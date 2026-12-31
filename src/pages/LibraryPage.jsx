@@ -7,6 +7,45 @@ import {
   CardDescription,
   CardContent,
 } from '../components';
+import { downloadTextAsPdf } from '../utils/pdfDownload';
+
+const pdfResources = [
+  {
+    filename: 'Fake-Loan-Red-Flags-Checklist.pdf',
+    title: 'Fake Loan Red Flags Checklist',
+    description: 'Quick-reference checklist to spot scam loan apps and upfront fee traps.',
+    lines: [
+      '1. Never pay upfront processing fees via UPI or gift cards.',
+      '2. Avoid APK files shared on WhatsApp, Telegram, or SMS.',
+      '3. Verify the lender is registered with a regulated bank or NBFC.',
+      '4. Never grant contacts, gallery, or call-log permissions.',
+      '5. Always review the Annual Percentage Rate (APR) before accepting.',
+    ],
+  },
+  {
+    filename: 'RBI-Digital-Lending-Guidelines-Summary.pdf',
+    title: 'RBI Digital Lending Guidelines Summary',
+    description: 'Key borrower protections under RBI digital lending rules.',
+    lines: [
+      '1. Direct bank-to-borrower disbursal and repayment (no pass-through).',
+      '2. Mandatory Key Fact Statement (KFS) with all-in APR.',
+      '3. Cooling-off / look-up period to exit without prepayment penalty.',
+      '4. Strict data privacy: no access to contacts or media files.',
+    ],
+  },
+  {
+    filename: 'Cybercrime-Reporting-And-Borrower-Rights.pdf',
+    title: 'Cybercrime Reporting & Borrower Rights',
+    description: 'Official helplines and steps to report fake loan harassment.',
+    lines: [
+      '1. National Cyber Crime Helpline: 1930 (24/7).',
+      '2. Online Portal: cybercrime.gov.in',
+      '3. RBI Sachet Portal: sachet.rbi.org.in',
+      '4. RBI Integrated Ombudsman: cms.rbi.org.in',
+      '5. Preserve screenshots, UPI IDs, and call logs as evidence.',
+    ],
+  },
+];
 
 const articles = [
   {
@@ -202,6 +241,36 @@ export default function LibraryPage({
           })}
         </div>
       )}
+
+      {/* Downloadable PDF Notes */}
+      <div>
+        <h2 className="text-lg font-semibold text-ink-900 mb-4">
+          Downloadable Fake Loan Awareness PDF Notes
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {pdfResources.map((pdf) => (
+            <Card key={pdf.filename}>
+              <CardHeader>
+                <CardTitle className="text-base">{pdf.title}</CardTitle>
+                <CardDescription className="mt-1">
+                  {pdf.description}
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() =>
+                    downloadTextAsPdf(pdf.filename, pdf.title, pdf.lines)
+                  }
+                >
+                  Download PDF
+                </Button>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
