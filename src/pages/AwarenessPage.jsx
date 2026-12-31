@@ -140,6 +140,33 @@ const scamExamples = [
   },
 ];
 
+const reportingSteps = [
+  {
+    step: '01',
+    title: 'Preserve All Evidence',
+    description:
+      'Take screenshots of the app, SMS/WhatsApp links, caller numbers, UPI transaction IDs, and any harassing messages.',
+  },
+  {
+    step: '02',
+    title: 'Report on Cyber Crime Portal',
+    description:
+      'File a complaint immediately at cybercrime.gov.in or call the national cybercrime helpline (1930) if money was lost or extortion occurred.',
+  },
+  {
+    step: '03',
+    title: 'Report to RBI Sachet',
+    description:
+      'Submit details of unauthorized digital lending apps on sachet.rbi.org.in so regulators can investigate and take action.',
+  },
+  {
+    step: '04',
+    title: 'Flag on Official App Stores',
+    description:
+      'Report the app listing on Google Play Store or Apple App Store and block/uninstall the app after revoking its permissions.',
+  },
+];
+
 export default function AwarenessPage({ onNavigate }) {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
@@ -306,6 +333,30 @@ export default function AwarenessPage({ onNavigate }) {
                   Key Takeaway: {example.takeaway}
                 </p>
               </CardContent>
+            </Card>
+          ))}
+        </div>
+      </div>
+
+      {/* How to Report Fake Loan Applications */}
+      <div>
+        <h2 className="text-lg font-semibold text-ink-900 mb-4">
+          How to Report Fake Loan Applications
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {reportingSteps.map((item) => (
+            <Card key={item.step}>
+              <CardHeader>
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand-600 text-white text-xs font-bold">
+                    {item.step}
+                  </span>
+                  <CardTitle className="text-base">{item.title}</CardTitle>
+                </div>
+                <CardDescription className="mt-2">
+                  {item.description}
+                </CardDescription>
+              </CardHeader>
             </Card>
           ))}
         </div>
