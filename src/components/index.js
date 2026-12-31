@@ -7,3 +7,4 @@ export {
   CardContent,
   CardFooter,
 } from './Card';
+export { default as Navbar } from './Navbar';
