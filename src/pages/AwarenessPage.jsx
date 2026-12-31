@@ -119,6 +119,27 @@ const borrowerRights = [
   },
 ];
 
+const scamExamples = [
+  {
+    title: 'Example 1: The Upfront Processing Fee Trap',
+    scenario:
+      'Riya receives an SMS offering a ₹2,00,000 personal loan at 4% interest with no credit check. After she submits her ID, the caller asks for ₹3,500 via UPI as a "refundable processing fee" before disbursal—then disappears.',
+    takeaway: 'Never pay upfront fees to receive a loan.',
+  },
+  {
+    title: 'Example 2: The WhatsApp APK Instant Loan',
+    scenario:
+      'Arjun clicks a WhatsApp link to download "QuickCash.apk" outside the official app store. The app requests access to his contacts and photos, deposits ₹2,500 instead of ₹10,000, and threatens to message his contacts if he does not repay ₹12,000 in 5 days.',
+    takeaway: 'Avoid sideloaded APK files and apps requesting contact/gallery access.',
+  },
+  {
+    title: 'Example 3: The Fake KYC & OTP Call',
+    scenario:
+      'Meera gets a call from someone claiming to be from a known bank offering a pre-approved top-up loan. They ask her to share an OTP to "verify her KYC," which is actually used to authorize a fraudulent transfer.',
+    takeaway: 'Legitimate lenders never ask for your OTP, PIN, or password.',
+  },
+];
+
 export default function AwarenessPage({ onNavigate }) {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
@@ -263,6 +284,28 @@ export default function AwarenessPage({ onNavigate }) {
                 <CardTitle className="text-base">{right.title}</CardTitle>
                 <CardDescription>{right.description}</CardDescription>
               </CardHeader>
+            </Card>
+          ))}
+        </div>
+      </div>
+
+      {/* Fictional Scam Examples */}
+      <div>
+        <h2 className="text-lg font-semibold text-ink-900 mb-4">
+          Fictional Fake Loan Scam Examples
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {scamExamples.map((example) => (
+            <Card key={example.title}>
+              <CardHeader>
+                <CardTitle className="text-base">{example.title}</CardTitle>
+                <CardDescription>{example.scenario}</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p className="text-xs font-medium text-rose-700 bg-rose-50 rounded-lg px-3 py-2">
+                  Key Takeaway: {example.takeaway}
+                </p>
+              </CardContent>
             </Card>
           ))}
         </div>
