@@ -1,5 +1,7 @@
 import { useState } from 'react';
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 const features = [
   {
     title: 'Smart EMI Calculator',
@@ -261,7 +263,7 @@ export default function LandingPage() {
             </span>
             Loan Wise
           </div>
-          <p>© {new Date().getFullYear()} Loan Wise. All rights reserved.</p>
+          <p>© {CURRENT_YEAR} Loan Wise. All rights reserved.</p>
         </div>
       </footer>
     </div>

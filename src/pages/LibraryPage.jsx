@@ -130,9 +130,6 @@ export default function LibraryPage({
   const [query, setQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
 
-  const readCount = articles.filter((a) => completedItems.includes(a.id)).length;
-  const readPercent = Math.round((readCount / articles.length) * 100);
-
   const filteredArticles = articles.filter((article) => {
     const matchesCategory =
       selectedCategory === 'All' || article.category === selectedCategory;
