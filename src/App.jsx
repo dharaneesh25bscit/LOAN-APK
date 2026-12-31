@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Navbar } from './components';
+import DashboardPage from './pages/DashboardPage';
 import LandingPage from './pages/LandingPage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
@@ -23,13 +24,17 @@ function App() {
       />
 
       <div className="flex-1">
+        {page === 'dashboard' && (
+          <DashboardPage user={user} onNavigate={setPage} />
+        )}
+
         {page === 'login' && (
           <LoginPage
             onBack={() => setPage('landing')}
             onRegister={() => setPage('register')}
             onLoginSuccess={(email) => {
               setUser({ email });
-              setPage('landing');
+              setPage('dashboard');
             }}
           />
         )}
@@ -39,13 +44,13 @@ function App() {
             onBack={() => setPage('landing')}
             onRegisterSuccess={(email) => {
               setUser({ email });
-              setPage('landing');
+              setPage('dashboard');
             }}
           />
         )}
 
         {page === 'landing' && (
-          <LandingPage onGetStarted={() => setPage('login')} />
+          <LandingPage onGetStarted={() => setPage('dashboard')} />
         )}
       </div>
     </div>

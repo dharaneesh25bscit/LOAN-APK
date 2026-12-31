@@ -6,6 +6,7 @@ export default function Navbar({ currentPage, onNavigate, user, onLogout }) {
 
   const navItems = [
     { id: 'landing', label: 'Home' },
+    { id: 'dashboard', label: 'Dashboard' },
     { id: 'login', label: 'Login' },
     { id: 'register', label: 'Register' },
   ];
