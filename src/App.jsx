@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Navbar } from './components';
 import AwarenessPage from './pages/AwarenessPage';
+import BorrowingGuidePage from './pages/BorrowingGuidePage';
 import DashboardPage from './pages/DashboardPage';
 import LandingPage from './pages/LandingPage';
 import LoginPage from './pages/LoginPage';
@@ -30,6 +31,8 @@ function App() {
         )}
 
         {page === 'awareness' && <AwarenessPage onNavigate={setPage} />}
+
+        {page === 'guide' && <BorrowingGuidePage onNavigate={setPage} />}
 
         {page === 'login' && (
           <LoginPage
