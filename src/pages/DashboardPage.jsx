@@ -39,26 +39,29 @@ const initialModules = [
   },
 ];
 
-export default function DashboardPage({ user, onNavigate }) {
-  const [modules, setModules] = useState(initialModules);
+export default function DashboardPage({
+  user,
+  onNavigate,
+  completedItems = [],
+  onToggleProgress,
+  onResetProgress,
+}) {
+  const modules = initialModules.map((m) => {
+    const completed = completedItems.includes(m.id);
+    return {
+      ...m,
+      completed,
+      progress: completed ? 100 : 0,
+    };
+  });
 
   const completedCount = modules.filter((m) => m.completed).length;
-  const overallProgress = Math.round(
-    modules.reduce((sum, m) => sum + m.progress, 0) / modules.length
-  );
+  const overallProgress = Math.round((completedCount / modules.length) * 100);
 
   const toggleModule = (id) => {
-    setModules((prev) =>
-      prev.map((m) =>
-        m.id === id
-          ? {
-              ...m,
-              completed: !m.completed,
-              progress: !m.completed ? 100 : 0,
-            }
-          : m
-      )
-    );
+    if (onToggleProgress) {
+      onToggleProgress(id);
+    }
   };
 
   return (
@@ -78,6 +81,11 @@ export default function DashboardPage({ user, onNavigate }) {
           <Button variant="outline" size="sm" onClick={() => onNavigate('landing')}>
             Home
           </Button>
+          {onResetProgress && (
+            <Button variant="ghost" size="sm" onClick={onResetProgress}>
+              Reset Progress
+            </Button>
+          )}
           {!user && (
             <Button size="sm" onClick={() => onNavigate('login')}>
               Sign In

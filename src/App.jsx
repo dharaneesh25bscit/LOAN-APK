@@ -13,6 +13,37 @@ import RegisterPage from './pages/RegisterPage';
 function App() {
   const [page, setPage] = useState('landing');
   const [user, setUser] = useState(null);
+  const [completedItems, setCompletedItems] = useState(() => {
+    try {
+      const saved = localStorage.getItem('loanwise_progress');
+      return saved ? JSON.parse(saved) : ['emi-basics'];
+    } catch {
+      return ['emi-basics'];
+    }
+  });
+
+  const toggleProgress = (id) => {
+    setCompletedItems((prev) => {
+      const next = prev.includes(id)
+        ? prev.filter((item) => item !== id)
+        : [...prev, id];
+      try {
+        localStorage.setItem('loanwise_progress', JSON.stringify(next));
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  };
+
+  const resetProgress = () => {
+    setCompletedItems([]);
+    try {
+      localStorage.removeItem('loanwise_progress');
+    } catch {
+      // ignore storage errors
+    }
+  };
 
   const handleLogout = () => {
     setUser(null);
@@ -30,14 +61,26 @@ function App() {
 
       <div className="flex-1">
         {page === 'dashboard' && (
-          <DashboardPage user={user} onNavigate={setPage} />
+          <DashboardPage
+            user={user}
+            onNavigate={setPage}
+            completedItems={completedItems}
+            onToggleProgress={toggleProgress}
+            onResetProgress={resetProgress}
+          />
         )}
 
         {page === 'awareness' && <AwarenessPage onNavigate={setPage} />}
 
         {page === 'guide' && <BorrowingGuidePage onNavigate={setPage} />}
 
-        {page === 'library' && <LibraryPage onNavigate={setPage} />}
+        {page === 'library' && (
+          <LibraryPage
+            onNavigate={setPage}
+            completedItems={completedItems}
+            onToggleProgress={toggleProgress}
+          />
+        )}
 
         {page === 'quiz' && <QuizPage onNavigate={setPage} />}
 

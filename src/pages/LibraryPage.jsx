@@ -83,9 +83,16 @@ const categories = [
   'Borrower Rights',
 ];
 
-export default function LibraryPage({ onNavigate }) {
+export default function LibraryPage({
+  onNavigate,
+  completedItems = [],
+  onToggleProgress,
+}) {
   const [query, setQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
+
+  const readCount = articles.filter((a) => completedItems.includes(a.id)).length;
+  const readPercent = Math.round((readCount / articles.length) * 100);
 
   const filteredArticles = articles.filter((article) => {
     const matchesCategory =
@@ -162,23 +169,37 @@ export default function LibraryPage({ onNavigate }) {
           </CardContent>
         </Card>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {filteredArticles.map((article) => (
-            <Card key={article.id}>
-              <CardHeader>
-                <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="rounded-full bg-brand-50 px-2.5 py-0.5 font-semibold text-brand-700">
-                    {article.category}
-                  </span>
-                  <span className="text-ink-500">{article.readTime}</span>
-                </div>
-                <CardTitle className="mt-2 text-base">{article.title}</CardTitle>
-                <CardDescription className="mt-1">
-                  {article.summary}
-                </CardDescription>
-              </CardHeader>
-            </Card>
-          ))}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {filteredArticles.map((article) => {
+            const isRead = completedItems.includes(article.id);
+            return (
+              <Card key={article.id}>
+                <CardHeader>
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="rounded-full bg-brand-50 px-2.5 py-0.5 font-semibold text-brand-700">
+                      {article.category}
+                    </span>
+                    <span className="text-ink-500">{article.readTime}</span>
+                  </div>
+                  <CardTitle className="mt-2 text-base">{article.title}</CardTitle>
+                  <CardDescription className="mt-1">
+                    {article.summary}
+                  </CardDescription>
+                </CardHeader>
+                {onToggleProgress && (
+                  <CardContent>
+                    <Button
+                      variant={isRead ? 'secondary' : 'outline'}
+                      size="sm"
+                      onClick={() => onToggleProgress(article.id)}
+                    >
+                      {isRead ? 'Read ✓' : 'Mark as Read'}
+                    </Button>
+                  </CardContent>
+                )}
+              </Card>
+            );
+          })}
         </div>
       )}
     </div>
