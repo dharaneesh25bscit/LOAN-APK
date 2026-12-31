@@ -80,16 +80,20 @@ const questions = [
 export default function QuizPage({ onNavigate }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedOption, setSelectedOption] = useState(null);
+  const [answers, setAnswers] = useState([]);
   const [score, setScore] = useState(0);
   const [finished, setFinished] = useState(false);
 
   const currentQuestion = questions[currentIndex];
   const isAnswered = selectedOption !== null;
+  const percentage = Math.round((score / questions.length) * 100);
 
   const handleSelect = (idx) => {
     if (isAnswered) return;
     setSelectedOption(idx);
-    if (idx === currentQuestion.correctIndex) {
+    const isCorrect = idx === currentQuestion.correctIndex;
+    setAnswers((prev) => [...prev, { selectedIndex: idx, isCorrect }]);
+    if (isCorrect) {
       setScore((prev) => prev + 1);
     }
   };
@@ -106,6 +110,7 @@ export default function QuizPage({ onNavigate }) {
   const handleRetake = () => {
     setCurrentIndex(0);
     setSelectedOption(null);
+    setAnswers([]);
     setScore(0);
     setFinished(false);
   };
@@ -130,27 +135,82 @@ export default function QuizPage({ onNavigate }) {
       </div>
 
       {finished ? (
-        <Card>
-          <CardHeader className="text-center">
-            <CardDescription>Quiz Complete</CardDescription>
-            <CardTitle className="text-3xl text-brand-600 mt-1">
-              {score} / {questions.length}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="text-center space-y-4">
-            <p className="text-sm text-ink-600">
-              {score >= 4
-                ? 'Great job! You have a strong grasp of safe borrowing and scam identification.'
-                : 'Good effort! Review the Awareness and Guide sections to sharpen your knowledge.'}
-            </p>
-            <div className="flex flex-col sm:flex-row justify-center gap-3 pt-2">
-              <Button onClick={handleRetake}>Retake Quiz</Button>
-              <Button variant="outline" onClick={() => onNavigate('awareness')}>
-                Review Awareness
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
+        <div className="space-y-6">
+          <Card>
+            <CardHeader className="text-center">
+              <CardDescription>Quiz Results</CardDescription>
+              <CardTitle className="text-3xl text-brand-600 mt-1">
+                {score} / {questions.length} ({percentage}%)
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="text-center space-y-4">
+              <span
+                className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ${
+                  percentage >= 80
+                    ? 'bg-emerald-50 text-emerald-700'
+                    : 'bg-amber-50 text-amber-700'
+                }`}
+              >
+                {percentage >= 80 ? 'Passed — Strong Awareness' : 'Needs Review'}
+              </span>
+              <p className="text-sm text-ink-600">
+                {score >= 4
+                  ? 'Great job! You have a strong grasp of safe borrowing and scam identification.'
+                  : 'Good effort! Review the explanations below and try again.'}
+              </p>
+              <div className="flex flex-col sm:flex-row justify-center gap-3 pt-2">
+                <Button onClick={handleRetake}>Retry Quiz</Button>
+                <Button variant="outline" onClick={() => onNavigate('awareness')}>
+                  Review Awareness
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+
+          <div className="space-y-4">
+            <h2 className="text-lg font-semibold text-ink-900">
+              Answer Review &amp; Explanations
+            </h2>
+            {questions.map((q, idx) => {
+              const userAnswer = answers[idx];
+              const isCorrect = userAnswer?.isCorrect;
+              return (
+                <Card key={q.question}>
+                  <CardHeader>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-medium text-ink-500">
+                        Question {idx + 1}
+                      </span>
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                          isCorrect
+                            ? 'bg-emerald-50 text-emerald-700'
+                            : 'bg-rose-50 text-rose-700'
+                        }`}
+                      >
+                        {isCorrect ? 'Correct' : 'Incorrect'}
+                      </span>
+                    </div>
+                    <CardTitle className="text-base mt-1">{q.question}</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-2 text-xs">
+                    {!isCorrect && userAnswer && (
+                      <p className="text-rose-700">
+                        Your answer: {q.options[userAnswer.selectedIndex]}
+                      </p>
+                    )}
+                    <p className="text-emerald-700 font-medium">
+                      Correct answer: {q.options[q.correctIndex]}
+                    </p>
+                    <p className="text-ink-600 bg-surface-50 rounded-lg px-3 py-2">
+                      {q.explanation}
+                    </p>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+        </div>
       ) : (
         <Card>
           <CardHeader>
