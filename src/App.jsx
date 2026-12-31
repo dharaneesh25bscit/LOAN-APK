@@ -3,6 +3,7 @@ import { Navbar } from './components';
 import AwarenessPage from './pages/AwarenessPage';
 import BorrowingGuidePage from './pages/BorrowingGuidePage';
 import DashboardPage from './pages/DashboardPage';
+import HelpCenterPage from './pages/HelpCenterPage';
 import LandingPage from './pages/LandingPage';
 import LoginPage from './pages/LoginPage';
 import QuizPage from './pages/QuizPage';
@@ -36,6 +37,8 @@ function App() {
         {page === 'guide' && <BorrowingGuidePage onNavigate={setPage} />}
 
         {page === 'quiz' && <QuizPage onNavigate={setPage} />}
+
+        {page === 'help' && <HelpCenterPage onNavigate={setPage} />}
 
         {page === 'login' && (
           <LoginPage
