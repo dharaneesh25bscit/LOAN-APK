@@ -72,6 +72,29 @@ const loanCharges = [
   },
 ];
 
+const rbiGuidelines = [
+  {
+    title: 'Direct Bank-to-Borrower Disbursal',
+    description:
+      'Loan disbursals and repayments must flow directly between the borrower’s bank account and the regulated bank/NBFC—no third-party pass-through accounts.',
+  },
+  {
+    title: 'Mandatory Key Fact Statement (KFS)',
+    description:
+      'Lenders must provide a standardized KFS showing the all-in APR, total repayment amount, recovery mechanism, and grievance redressal officer before you sign.',
+  },
+  {
+    title: 'Cooling-Off / Look-Up Period',
+    description:
+      'Borrowers get a cooling-off period to exit a digital loan by repaying the principal and proportionate APR without any prepayment penalty.',
+  },
+  {
+    title: 'Strict Data Privacy & Minimal Permissions',
+    description:
+      'Digital lending apps are barred from accessing phone contacts, call logs, or media files, and must collect data only with explicit user consent.',
+  },
+];
+
 export default function BorrowingGuidePage({ onNavigate }) {
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
@@ -135,6 +158,25 @@ export default function BorrowingGuidePage({ onNavigate }) {
                 </div>
                 <CardDescription className="mt-2">
                   {charge.description}
+                </CardDescription>
+              </CardHeader>
+            </Card>
+          ))}
+        </div>
+      </div>
+
+      {/* RBI Digital Lending Guidelines */}
+      <div>
+        <h2 className="text-lg font-semibold text-ink-900 mb-4">
+          Verified RBI Digital Lending Guidelines
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {rbiGuidelines.map((rule) => (
+            <Card key={rule.title}>
+              <CardHeader>
+                <CardTitle className="text-base">{rule.title}</CardTitle>
+                <CardDescription className="mt-2">
+                  {rule.description}
                 </CardDescription>
               </CardHeader>
             </Card>
