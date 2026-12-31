@@ -5,6 +5,7 @@ import BorrowingGuidePage from './pages/BorrowingGuidePage';
 import DashboardPage from './pages/DashboardPage';
 import LandingPage from './pages/LandingPage';
 import LoginPage from './pages/LoginPage';
+import QuizPage from './pages/QuizPage';
 import RegisterPage from './pages/RegisterPage';
 
 function App() {
@@ -33,6 +34,8 @@ function App() {
         {page === 'awareness' && <AwarenessPage onNavigate={setPage} />}
 
         {page === 'guide' && <BorrowingGuidePage onNavigate={setPage} />}
+
+        {page === 'quiz' && <QuizPage onNavigate={setPage} />}
 
         {page === 'login' && (
           <LoginPage

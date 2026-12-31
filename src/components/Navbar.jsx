@@ -9,6 +9,7 @@ export default function Navbar({ currentPage, onNavigate, user, onLogout }) {
     { id: 'dashboard', label: 'Dashboard' },
     { id: 'awareness', label: 'Awareness' },
     { id: 'guide', label: 'Guide' },
+    { id: 'quiz', label: 'Quiz' },
     { id: 'login', label: 'Login' },
     { id: 'register', label: 'Register' },
   ];
