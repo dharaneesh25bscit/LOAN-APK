@@ -68,6 +68,34 @@ const scamWarningSigns = [
   },
 ];
 
+const loanComparison = [
+  {
+    aspect: 'Upfront Fees',
+    genuine: 'Deducted from disbursal or clearly listed in the official sanction letter.',
+    fake: 'Demands advance payment via UPI, gift cards, or personal accounts before approval.',
+  },
+  {
+    aspect: 'Interest & Terms',
+    genuine: 'Transparent APR, tenure, and repayment schedule shown upfront.',
+    fake: 'Hidden charges, vague terms, or unrealistically low rates that spike later.',
+  },
+  {
+    aspect: 'App Distribution',
+    genuine: 'Available on official app stores with verified developer and NBFC/bank details.',
+    fake: 'Shared as direct APK links over WhatsApp, SMS, or Telegram.',
+  },
+  {
+    aspect: 'KYC & Credit Check',
+    genuine: 'Follows standard KYC and checks credit history before approval.',
+    fake: 'Promises "100% guaranteed instant approval" with zero verification.',
+  },
+  {
+    aspect: 'Device Permissions',
+    genuine: 'Requests only minimal permissions needed for verification.',
+    fake: 'Demands access to contacts, photos, and call logs for harassment.',
+  },
+];
+
 export default function AwarenessPage({ onNavigate }) {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
@@ -161,6 +189,44 @@ export default function AwarenessPage({ onNavigate }) {
           ))}
         </div>
       </div>
+
+      {/* Genuine vs Fake Loan Comparison */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Genuine vs. Fake Loan Offers</CardTitle>
+          <CardDescription>
+            Compare how legitimate lenders operate versus fraudulent loan offers.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-surface-200 text-xs uppercase tracking-wider text-ink-500">
+                  <th className="py-3 pr-4 font-semibold">Criteria</th>
+                  <th className="py-3 px-4 font-semibold text-emerald-700">
+                    Genuine Loan Offer
+                  </th>
+                  <th className="py-3 pl-4 font-semibold text-rose-700">
+                    Fake Loan Offer
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-surface-100">
+                {loanComparison.map((row) => (
+                  <tr key={row.aspect} className="align-top">
+                    <td className="py-3.5 pr-4 font-semibold text-ink-900 whitespace-nowrap">
+                      {row.aspect}
+                    </td>
+                    <td className="py-3.5 px-4 text-ink-600">{row.genuine}</td>
+                    <td className="py-3.5 pl-4 text-ink-600">{row.fake}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </CardContent>
+      </Card>
     </div>
   );
 }
