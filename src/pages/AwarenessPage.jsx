@@ -96,6 +96,29 @@ const loanComparison = [
   },
 ];
 
+const borrowerRights = [
+  {
+    title: 'Right to Transparent Disclosure',
+    description:
+      'Lenders must clearly disclose the interest rate (APR), processing fees, penalties, and full repayment schedule before you accept a loan.',
+  },
+  {
+    title: 'Protection Against Harassment',
+    description:
+      'Recovery agents cannot use threats, abusive language, or contact your family, friends, or colleagues.',
+  },
+  {
+    title: 'Data Privacy & Consent',
+    description:
+      'Your personal and financial data can only be collected with explicit consent and must not be sold or misused.',
+  },
+  {
+    title: 'Right to Grievance Redressal',
+    description:
+      'Every regulated lender must provide a dedicated grievance officer and escalate unresolved complaints to the financial ombudsman.',
+  },
+];
+
 export default function AwarenessPage({ onNavigate }) {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
@@ -227,6 +250,23 @@ export default function AwarenessPage({ onNavigate }) {
           </div>
         </CardContent>
       </Card>
+
+      {/* Borrower Rights & Protections */}
+      <div>
+        <h2 className="text-lg font-semibold text-ink-900 mb-4">
+          Borrower Rights &amp; Protections
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {borrowerRights.map((right) => (
+            <Card key={right.title}>
+              <CardHeader>
+                <CardTitle className="text-base">{right.title}</CardTitle>
+                <CardDescription>{right.description}</CardDescription>
+              </CardHeader>
+            </Card>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
