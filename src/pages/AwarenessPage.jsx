@@ -37,6 +37,37 @@ const safeChecklist = [
   'Download financial apps only from official app stores and review developer details.',
 ];
 
+const scamWarningSigns = [
+  {
+    sign: 'Distributed via APK Links Instead of Official Stores',
+    severity: 'High Risk',
+    detail:
+      'Fake loan apps often circulate as direct APK downloads on WhatsApp, Telegram, or SMS to bypass app store security checks.',
+    action: 'Only install financial apps from Google Play Store or Apple App Store.',
+  },
+  {
+    sign: 'No Verifiable NBFC or Bank Partner',
+    severity: 'High Risk',
+    detail:
+      'Legitimate digital lenders disclose their registered NBFC/bank partner and grievance officer details clearly.',
+    action: 'Cross-check the lender name on the official regulator directory.',
+  },
+  {
+    sign: 'Unrealistic Offers & Zero Documentation',
+    severity: 'Medium Risk',
+    detail:
+      'Claims of instant disbursal with zero KYC, no income check, or suspiciously low interest rates are used to lure victims.',
+    action: 'Be skeptical of offers that sound too good to be true.',
+  },
+  {
+    sign: 'Harassment & Contact-List Threats',
+    severity: 'High Risk',
+    detail:
+      'Scam apps demand contact and gallery permissions and threaten to message your family or colleagues even before due dates.',
+    action: 'Revoke unnecessary permissions and report abusive apps immediately.',
+  },
+];
+
 export default function AwarenessPage({ onNavigate }) {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
@@ -97,6 +128,39 @@ export default function AwarenessPage({ onNavigate }) {
           </ul>
         </CardContent>
       </Card>
+
+      {/* Scam Identification */}
+      <div>
+        <h2 className="text-lg font-semibold text-ink-900 mb-4">
+          Scam Identification: Warning Signs of Fake Loan Applications
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {scamWarningSigns.map((item) => (
+            <Card key={item.sign}>
+              <CardHeader>
+                <div className="flex items-center justify-between gap-2">
+                  <CardTitle className="text-base">{item.sign}</CardTitle>
+                  <span
+                    className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                      item.severity === 'High Risk'
+                        ? 'bg-rose-50 text-rose-700'
+                        : 'bg-amber-50 text-amber-700'
+                    }`}
+                  >
+                    {item.severity}
+                  </span>
+                </div>
+                <CardDescription>{item.detail}</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p className="text-xs font-medium text-brand-700 bg-brand-50 rounded-lg px-3 py-2">
+                  What to do: {item.action}
+                </p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
