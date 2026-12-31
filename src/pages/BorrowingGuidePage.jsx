@@ -45,6 +45,33 @@ const borrowingSteps = [
   },
 ];
 
+const loanCharges = [
+  {
+    title: 'Interest Rates (Flat vs. Reducing Balance)',
+    badge: 'Rate',
+    description:
+      'A flat rate charges interest on the full original principal throughout the tenure, while a reducing-balance rate charges interest only on the remaining principal. Always compare the Annual Percentage Rate (APR).',
+  },
+  {
+    title: 'Processing & Documentation Fees',
+    badge: 'Upfront Fee',
+    description:
+      'Regulated lenders typically charge 1%–3% of the loan amount as a processing fee, deducted from the disbursal amount—never paid separately before approval.',
+  },
+  {
+    title: 'Prepayment & Foreclosure Charges',
+    badge: 'Hidden Charge',
+    description:
+      'Some lenders charge 2%–5% if you close your loan early. Check whether part-prepayments or full foreclosure carry extra fees.',
+  },
+  {
+    title: 'Late Payment & Bounce Penalties',
+    badge: 'Penalty',
+    description:
+      'Missing an EMI can trigger both a flat bounce charge and high penal interest (often 2%–3% per month) on the overdue amount.',
+  },
+];
+
 export default function BorrowingGuidePage({ onNavigate }) {
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
@@ -89,6 +116,30 @@ export default function BorrowingGuidePage({ onNavigate }) {
             </CardContent>
           </Card>
         ))}
+      </div>
+
+      {/* Loan Charges Guide */}
+      <div>
+        <h2 className="text-lg font-semibold text-ink-900 mb-4">
+          Understanding Interest Rates, Fees &amp; Hidden Charges
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {loanCharges.map((charge) => (
+            <Card key={charge.title}>
+              <CardHeader>
+                <div className="flex items-center justify-between gap-2">
+                  <CardTitle className="text-base">{charge.title}</CardTitle>
+                  <span className="shrink-0 rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-semibold text-brand-700">
+                    {charge.badge}
+                  </span>
+                </div>
+                <CardDescription className="mt-2">
+                  {charge.description}
+                </CardDescription>
+              </CardHeader>
+            </Card>
+          ))}
+        </div>
       </div>
     </div>
   );
