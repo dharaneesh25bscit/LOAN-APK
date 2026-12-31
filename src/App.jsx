@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Navbar } from './components';
+import AdminDashboardPage from './pages/AdminDashboardPage';
 import AwarenessPage from './pages/AwarenessPage';
 import BorrowingGuidePage from './pages/BorrowingGuidePage';
 import DashboardPage from './pages/DashboardPage';
@@ -85,6 +86,8 @@ function App() {
         {page === 'quiz' && <QuizPage onNavigate={setPage} />}
 
         {page === 'help' && <HelpCenterPage onNavigate={setPage} />}
+
+        {page === 'admin' && <AdminDashboardPage onNavigate={setPage} />}
 
         {page === 'login' && (
           <LoginPage
